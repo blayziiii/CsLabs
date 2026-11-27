@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-struct Position
+public struct Position
 {
     public int X;
     public int Y;
@@ -15,7 +15,7 @@ struct Position
     }
 }
 
-enum CellType
+public enum CellType
 {
     Ground,
     Wall,
@@ -23,7 +23,7 @@ enum CellType
     Lava
 }
 
-struct Cell
+public struct Cell
 {
     public CellType Type;
 
@@ -33,7 +33,7 @@ struct Cell
     }
 }
 
-struct Player
+public struct Player
 {
     public Position Position;
 
@@ -42,7 +42,7 @@ struct Player
         Position = position;
     }
 }
-struct Snapshot
+public struct Snapshot
 {
     public Cell[,] Cells;
     public Player Player;
@@ -54,10 +54,11 @@ struct Snapshot
     }
 }
 
-class Map
+public class Map
 {
     private Cell[,] cells;
     private Player player;
+    public Player Player => player;
     private Cell[,] snapshotCells;
     private Player snapshotPlayer;
     private bool hasSnapshot;
@@ -101,7 +102,7 @@ class Map
             Console.WriteLine();
         }
     }
-    private char GetSymbol(Cell cell)
+    public char GetSymbol(Cell cell)
     {
         switch (cell.Type)
         {
@@ -164,7 +165,7 @@ class Map
 
         Console.WriteLine("Карта восстановлена.");
     }
-    private Dictionary<int, Snapshot> snapshots = new Dictionary<int, Snapshot>();
+    public Dictionary<int, Snapshot> snapshots = new Dictionary<int, Snapshot>();
     public void SaveCheckpoint(int id)
     {
         Cell[,] copy = (Cell[,])cells.Clone();
@@ -217,7 +218,7 @@ class Map
             }
         }
     }
-    private CellType ParseCell(char symbol)
+    public CellType ParseCell(char symbol)
     {
         switch (symbol)
         {
