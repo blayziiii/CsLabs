@@ -314,7 +314,7 @@ namespace sem_1_lab_05_save_manager
             {
                 if (int.TryParse(yInput, out int y))
                 {
-                    save.Position.x = y;
+                    save.Position.y = y;
                 }
                 else
                 {
